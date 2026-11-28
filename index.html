@@ -92,7 +92,13 @@
     <p>In the LIBERO-Object task "Pick up the milk and place it in the basket", the robot must pick up the milk carton on the right and place it in the basket.</p>
   </div>
   <figure class="carton-sequence">
-    <figcaption><strong>General-only</strong><span>Basket stays empty</span></figcaption>
+    <figcaption>
+      <strong>General-only</strong>
+      <span class="carton-outcome">
+        <span class="outcome-mark outcome-mark-failure" aria-hidden="true">&#215;</span>
+        Basket stays empty
+      </span>
+    </figcaption>
     <button class="image-button" type="button" aria-label="Enlarge General-only rollout" data-zoom="figure-s1-general-rollout.webp">
       <picture>
         <source media="(max-width: 760px)" srcset="figure-s1-general-rollout-mobile.webp" width="976" height="488"/>
@@ -101,7 +107,13 @@
     </button>
   </figure>
   <figure class="carton-sequence">
-    <figcaption><strong>With Instance Context</strong><span>Original carton placed in the basket</span></figcaption>
+    <figcaption>
+      <strong>With Instance Context</strong>
+      <span class="carton-outcome">
+        <span class="outcome-mark outcome-mark-success" aria-hidden="true">&#10003;</span>
+        Original carton placed in the basket
+      </span>
+    </figcaption>
     <button class="image-button" type="button" aria-label="Enlarge the rollout with Instance Context" data-zoom="figure-s1-instance-rollout.webp">
       <picture>
         <source media="(max-width: 760px)" srcset="figure-s1-instance-rollout-mobile.webp" width="976" height="488"/>
