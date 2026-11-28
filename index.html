@@ -89,7 +89,7 @@
 <article class="carton-case" id="carton-transfer" aria-labelledby="carton-transfer-title">
   <div class="subsection-heading">
     <h3 id="carton-transfer-title">Recovering a missed grasp</h3>
-    <p>The General-only preplay shows a second milk carton in the basket while the original stays on the right. Instance Context guides the robot to grasp and transfer the original.</p>
+    <p>In this held-out LIBERO-Object task, the robot must pick up the milk carton on the right and place it in the basket on the left.</p>
   </div>
   <figure class="carton-sequence">
     <figcaption><strong>General-only</strong><span>Basket stays empty</span></figcaption>
@@ -109,68 +109,12 @@
       </picture>
     </button>
   </figure>
-  <p class="caption">Figure S1 · Held-out LIBERO-Object task. Both rollouts share the demonstration, initial scene state, and random seed.</p>
-  <details class="carton-details">
-    <summary>Trace the correction <span aria-hidden="true">+</span></summary>
-    <div class="carton-step">
-      <h4>General-only action chunk</h4>
-      <figure class="carton-sequence">
-        <figcaption><strong>Preplay</strong></figcaption>
-        <button class="image-button" type="button" aria-label="Enlarge General-only preplay" data-zoom="figure-s1-general-preplay.webp">
-          <picture>
-            <source media="(max-width: 760px)" srcset="figure-s1-general-preplay-mobile.webp" width="976" height="488"/>
-            <img src="figure-s1-general-preplay.webp" width="1960" height="240" alt="The preplay shows a second carton in the basket while the original stays on the right." loading="lazy" decoding="async"/>
-          </picture>
-        </button>
-      </figure>
-      <figure class="carton-sequence">
-        <figcaption><strong>Execution</strong></figcaption>
-        <button class="image-button" type="button" aria-label="Enlarge General-only action chunk execution" data-zoom="figure-s1-general-execution.webp">
-          <picture>
-            <source media="(max-width: 760px)" srcset="figure-s1-general-execution-mobile.webp" width="976" height="488"/>
-            <img src="figure-s1-general-execution.webp" width="1960" height="240" alt="The empty gripper moves toward the basket while the original carton stays on the right." loading="lazy" decoding="async"/>
-          </picture>
-        </button>
-      </figure>
-    </div>
-    <div class="carton-step">
-      <h4>Human demonstration with virtual gripper</h4>
-      <figure class="carton-sequence">
-        <button class="image-button" type="button" aria-label="Enlarge human demonstration" data-zoom="figure-s1-demonstration.webp">
-          <picture>
-            <source media="(max-width: 760px)" srcset="figure-s1-demonstration-mobile.webp" width="976" height="488"/>
-            <img src="figure-s1-demonstration.webp" width="1960" height="240" alt="The human demonstration with the virtual-gripper overlay shows the grasp near the top of the carton, transport to the left, and release in the basket." loading="lazy" decoding="async"/>
-          </picture>
-        </button>
-      </figure>
-      <div class="carton-readout">
-        <h4>Instance readout</h4>
-        <p>Grasp the original carton near the top and carry it left into the basket. After release, the original spot should be empty.</p>
-        <p class="caption">Text decoded for analysis. The WAM uses continuous Instance Context during execution.</p>
-      </div>
-    </div>
-    <div class="carton-step">
-      <h4>Instance-refined action chunk</h4>
-      <figure class="carton-sequence">
-        <figcaption><strong>Prediction</strong></figcaption>
-        <button class="image-button" type="button" aria-label="Enlarge the Instance-refined prediction" data-zoom="figure-s1-refined-prediction.webp">
-          <picture>
-            <source media="(max-width: 760px)" srcset="figure-s1-refined-prediction-mobile.webp" width="976" height="488"/>
-            <img src="figure-s1-refined-prediction.webp" width="1960" height="240" alt="The prediction with Instance Context shows the gripper grasping and lifting the original carton." loading="lazy" decoding="async"/>
-          </picture>
-        </button>
-      </figure>
-      <figure class="carton-sequence">
-        <figcaption><strong>Execution</strong></figcaption>
-        <button class="image-button" type="button" aria-label="Enlarge the Instance-refined execution" data-zoom="figure-s1-refined-execution.webp">
-          <picture>
-            <source media="(max-width: 760px)" srcset="figure-s1-refined-execution-mobile.webp" width="976" height="488"/>
-            <img src="figure-s1-refined-execution.webp" width="1960" height="240" alt="The robot grasps and lifts the original carton." loading="lazy" decoding="async"/>
-          </picture>
-        </button>
-      </figure>
-    </div>
-  </details>
+  <p class="caption">Figure S1 · Both rollouts share the demonstration, initial scene state, and random seed.</p>
+  <figure class="paper-figure carton-original">
+    <button class="image-button" type="button" aria-label="Enlarge Figure S1 panels a to c" data-zoom="figure-s1-original-a-c.webp" data-caption="Figure S1 (a)–(c)">
+      <img src="figure-s1-original-a-c.webp" width="2096" height="1798" loading="lazy" decoding="async" alt="Figure S1 panels (a)–(c). General-only preplay and execution, human demonstration with virtual gripper and Instance readout, and Instance-refined prediction and execution."/>
+    </button>
+  </figure>
 </article>
 <div class="attention-block"><div><h3>Attention to the interaction</h3><p>Example: our rollout concentrates attention near the gripper–object interaction.</p><p class="caption">WAM video-branch attention. Dashed circles: end effector.</p></div><button class="image-button" data-caption="WAM attention to current observations: failed without-preplay rollout and successful Ours rollout. Dashed circles mark the end effector." data-zoom="attention-preplay.webp" type="button"><img alt="Attention visualization comparing a failed rollout without preplay with a successful rollout using our method" height="1625" loading="lazy" src="attention-preplay.webp" width="2400"/></button></div>
 </div></section>
