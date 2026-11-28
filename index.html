@@ -84,8 +84,94 @@
 <div aria-labelledby="tab-physical" class="result-panel" hidden="" id="result-physical" role="tabpanel"><div class="result-feature"><div><span class="large-delta">+7.5 <small>pp</small></span><h3>Physical execution on PiPER-X</h3><p>Four tasks, with the highest success on each.</p></div><button class="image-button chart-zoom" data-caption="Physical manipulation task success (%)" data-zoom="results-physical.svg" type="button"><picture class="data-figure"><source height="450" media="(max-width: 600px)" srcset="results-physical-mobile.svg" width="450"/><img alt="Average physical-task success: Mimic-Video 28.5%, SimpleICL 57.5%, Zero-WAM 62.5%, Ours 70.0%" height="350" loading="lazy" src="results-physical.svg" width="980"/></picture></button></div><details class="data-details"><summary>Full results by physical task <span aria-hidden="true">+</span></summary><div class="table-scroll" data-result-table="physical"></div><p class="protocol" data-protocol="physical">Five demonstrations crossed with ten initial configurations: 50 trials per task and method.</p></details></div>
 <p class="caption">Success rates (%) · gains in percentage points. <a download="" href="results.json">Reported numbers</a>.</p>
 </section>
-<section aria-labelledby="analysis-title" class="section-band analysis-section" id="analysis"><div class="section-shell"><div class="section-heading"><div><h2 id="analysis-title">Ablation and analysis</h2></div><p class="section-intro">LIBERO-Long: context, representation, and preplay ablations.</p></div>
+<section aria-labelledby="analysis-title" class="section-band analysis-section" id="analysis"><div class="section-shell"><div class="section-heading"><div><h2 id="analysis-title">Ablation and analysis</h2></div><p class="section-intro">Context ablations on LIBERO-Long and a qualitative case on LIBERO-Object.</p></div>
 <div class="analysis-grid"><article class="analysis-panel"><h3>Context and representation</h3><p>Preplay: +10.0 pp. Virtual-gripper annotation: +26.0 pp.</p><button class="image-button chart-zoom" data-caption="LIBERO-Long complete-task success (%)" data-zoom="context-ablations.svg" type="button"><picture class="data-figure"><source height="680" media="(max-width: 600px)" srcset="context-ablations-mobile.svg" width="450"/><img alt="LIBERO-Long complete-task success: Base WAM 16.7%, General only 32.7%, Instance only 44.0%, without preplay 51.3%, without gripper annotation 35.3%, Ours 61.3%" height="440" loading="lazy" src="context-ablations.svg" width="980"/></picture></button><p class="caption">3 tasks × 50 complete rollouts per task and variant.</p><details class="data-details"><summary>Per-task ablation results <span aria-hidden="true">+</span></summary><div class="table-scroll" id="ablation-table"></div></details></article><article class="analysis-panel"><h3>Where the gains occur</h3><p>Largest gains: second-object grasping (+18 pp) and joint-goal completion (+19 pp).</p><button class="image-button chart-zoom" data-caption="Independent stage continuation success (%)" data-zoom="stage-continuations.svg" type="button"><picture class="data-figure"><source height="640" media="(max-width: 600px)" srcset="stage-continuations-mobile.svg" width="450"/><img alt="Without preplay versus Ours stage success: first grasp 78 versus 84%, first placement 71 versus 79%, second grasp 68 versus 86%, joint-goal completion 62 versus 81%" height="410" loading="lazy" src="stage-continuations.svg" width="1060"/></picture></button><p class="caption">Independent expert-initialized continuations; 150 matched starts per stage and method.</p><details class="data-details"><summary>Stage continuation data <span aria-hidden="true">+</span></summary><div class="table-scroll" id="stage-table"></div></details></article></div>
+<article class="carton-case" id="carton-transfer" aria-labelledby="carton-transfer-title">
+  <div class="subsection-heading">
+    <h3 id="carton-transfer-title">Recovering a missed grasp</h3>
+    <p>The General-only preplay shows a second milk carton in the basket while the original stays on the right. Instance Context guides the robot to grasp and transfer the original.</p>
+  </div>
+  <figure class="carton-sequence">
+    <figcaption><strong>General-only</strong><span>Basket stays empty</span></figcaption>
+    <button class="image-button" type="button" aria-label="Enlarge General-only rollout" data-zoom="figure-s1-general-rollout.webp">
+      <picture>
+        <source media="(max-width: 760px)" srcset="figure-s1-general-rollout-mobile.webp" width="976" height="488"/>
+        <img src="figure-s1-general-rollout.webp" width="1960" height="240" alt="The General-only rollout leaves the original carton on the right and the basket empty." loading="lazy" decoding="async"/>
+      </picture>
+    </button>
+  </figure>
+  <figure class="carton-sequence">
+    <figcaption><strong>With Instance Context</strong><span>Original carton placed in the basket</span></figcaption>
+    <button class="image-button" type="button" aria-label="Enlarge the rollout with Instance Context" data-zoom="figure-s1-instance-rollout.webp">
+      <picture>
+        <source media="(max-width: 760px)" srcset="figure-s1-instance-rollout-mobile.webp" width="976" height="488"/>
+        <img src="figure-s1-instance-rollout.webp" width="1960" height="240" alt="The full model picks up the original carton, releases it inside the basket, and withdraws." loading="lazy" decoding="async"/>
+      </picture>
+    </button>
+  </figure>
+  <p class="caption">Figure S1 · Held-out LIBERO-Object task. Both rollouts share the demonstration, initial scene state, and random seed.</p>
+  <details class="carton-details">
+    <summary>Trace the correction <span aria-hidden="true">+</span></summary>
+    <div class="carton-step">
+      <h4>General-only action chunk</h4>
+      <figure class="carton-sequence">
+        <figcaption><strong>Preplay</strong></figcaption>
+        <button class="image-button" type="button" aria-label="Enlarge General-only preplay" data-zoom="figure-s1-general-preplay.webp">
+          <picture>
+            <source media="(max-width: 760px)" srcset="figure-s1-general-preplay-mobile.webp" width="976" height="488"/>
+            <img src="figure-s1-general-preplay.webp" width="1960" height="240" alt="The preplay shows a second carton in the basket while the original stays on the right." loading="lazy" decoding="async"/>
+          </picture>
+        </button>
+      </figure>
+      <figure class="carton-sequence">
+        <figcaption><strong>Execution</strong></figcaption>
+        <button class="image-button" type="button" aria-label="Enlarge General-only action chunk execution" data-zoom="figure-s1-general-execution.webp">
+          <picture>
+            <source media="(max-width: 760px)" srcset="figure-s1-general-execution-mobile.webp" width="976" height="488"/>
+            <img src="figure-s1-general-execution.webp" width="1960" height="240" alt="The empty gripper moves toward the basket while the original carton stays on the right." loading="lazy" decoding="async"/>
+          </picture>
+        </button>
+      </figure>
+    </div>
+    <div class="carton-step">
+      <h4>Human demonstration with virtual gripper</h4>
+      <figure class="carton-sequence">
+        <button class="image-button" type="button" aria-label="Enlarge human demonstration" data-zoom="figure-s1-demonstration.webp">
+          <picture>
+            <source media="(max-width: 760px)" srcset="figure-s1-demonstration-mobile.webp" width="976" height="488"/>
+            <img src="figure-s1-demonstration.webp" width="1960" height="240" alt="The human demonstration with the virtual-gripper overlay shows the grasp near the top of the carton, transport to the left, and release in the basket." loading="lazy" decoding="async"/>
+          </picture>
+        </button>
+      </figure>
+      <div class="carton-readout">
+        <h4>Instance readout</h4>
+        <p>Grasp the original carton near the top and carry it left into the basket. After release, the original spot should be empty.</p>
+        <p class="caption">Text decoded for analysis. The WAM uses continuous Instance Context during execution.</p>
+      </div>
+    </div>
+    <div class="carton-step">
+      <h4>Instance-refined action chunk</h4>
+      <figure class="carton-sequence">
+        <figcaption><strong>Prediction</strong></figcaption>
+        <button class="image-button" type="button" aria-label="Enlarge the Instance-refined prediction" data-zoom="figure-s1-refined-prediction.webp">
+          <picture>
+            <source media="(max-width: 760px)" srcset="figure-s1-refined-prediction-mobile.webp" width="976" height="488"/>
+            <img src="figure-s1-refined-prediction.webp" width="1960" height="240" alt="The prediction with Instance Context shows the gripper grasping and lifting the original carton." loading="lazy" decoding="async"/>
+          </picture>
+        </button>
+      </figure>
+      <figure class="carton-sequence">
+        <figcaption><strong>Execution</strong></figcaption>
+        <button class="image-button" type="button" aria-label="Enlarge the Instance-refined execution" data-zoom="figure-s1-refined-execution.webp">
+          <picture>
+            <source media="(max-width: 760px)" srcset="figure-s1-refined-execution-mobile.webp" width="976" height="488"/>
+            <img src="figure-s1-refined-execution.webp" width="1960" height="240" alt="The robot grasps and lifts the original carton." loading="lazy" decoding="async"/>
+          </picture>
+        </button>
+      </figure>
+    </div>
+  </details>
+</article>
 <div class="attention-block"><div><h3>Attention to the interaction</h3><p>Example: our rollout concentrates attention near the gripper–object interaction.</p><p class="caption">WAM video-branch attention. Dashed circles: end effector.</p></div><button class="image-button" data-caption="WAM attention to current observations: failed without-preplay rollout and successful Ours rollout. Dashed circles mark the end effector." data-zoom="attention-preplay.webp" type="button"><img alt="Attention visualization comparing a failed rollout without preplay with a successful rollout using our method" height="1625" loading="lazy" src="attention-preplay.webp" width="2400"/></button></div>
 </div></section>
 <section aria-labelledby="resources-title" class="section-shell resources-section" id="resources"><div class="section-heading"><h2 id="resources-title">Citation</h2></div><div class="citation-box"><div><button class="quiet-button" id="copy-citation" type="button">Copy BibTeX</button></div><pre id="citation-text">@misc{zheng2026lookahead,
