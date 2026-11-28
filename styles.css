@@ -183,7 +183,7 @@ tr.ours-row { background: var(--accent-soft); font-weight: 700; }
 .carton-sequence figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 8px; }
 .carton-sequence figcaption strong { color: var(--ink); }
 .carton-outcome { display: inline-flex; align-items: baseline; gap: 8px; }
-.outcome-mark { font-size: 1.2em; font-weight: 700; line-height: 1; }
+.outcome-mark { font-weight: 700; line-height: 1; }
 .outcome-mark-failure { color: #b42318; }
 .outcome-mark-success { color: #217349; }
 .carton-sequence picture { display: block; }
