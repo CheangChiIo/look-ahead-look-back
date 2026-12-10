@@ -35,7 +35,8 @@ function setupHeroPlayback() {
   const videos = [...document.querySelectorAll(".hero-video-grid video")];
   const control = document.getElementById("hero-playback");
   let wantsPlayback = true;
-  let starting = false;
+  let playing = false;
+  let position = 0;
   let generation = 0;
 
   function updateControl() {
@@ -43,44 +44,71 @@ function setupHeroPlayback() {
     control.toggleAttribute("data-paused", !wantsPlayback);
   }
 
+  function commonTime() {
+    const unfinished = videos.filter(video => !video.ended && video.currentTime < (video.duration || Infinity) - .0001);
+    return unfinished.length ? Math.min(...unfinished.map(video => video.currentTime)) : 0;
+  }
+
+  function hold(time) {
+    position = time;
+    playing = false;
+    generation++;
+    videos.forEach(video => {
+      video.pause();
+      if (!Number.isFinite(video.duration)) return;
+      const target = Math.min(position, video.duration);
+      if (Math.abs(video.currentTime - target) > .04) video.currentTime = target;
+    });
+  }
+
   function pause() {
     wantsPlayback = false;
-    generation++;
-    starting = false;
-    videos.forEach(video => video.pause());
+    hold(commonTime());
     updateControl();
   }
 
   function playWhenReady() {
-    if (!wantsPlayback || starting || document.hidden) return;
-    if (videos.every(video => video.ended)) {
-      // A shorter clip stays on its last frame until this common rewind.
-      videos.forEach(video => { video.currentTime = 0; });
-      return;
-    }
-    const unfinished = videos.filter(video => !video.ended);
-    if (unfinished.some(video => video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)) return;
-    const waiting = unfinished.filter(video => video.paused);
-    if (!waiting.length) return;
-
-    starting = true;
-    const attempt = ++generation;
-    // Attaching autoplay only when all clips are buffered prevents an early solo start.
-    const plays = waiting.map(video => {
-      video.autoplay = true;
-      return video.play();
+    if (!wantsPlayback || playing || document.hidden) return;
+    const unfinished = videos.filter(video => !Number.isFinite(video.duration) || position < video.duration - .0001);
+    const buffered = unfinished.every(video => {
+      if (video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return false;
+      const needed = Math.min(video.currentTime + .6, video.duration - .04);
+      for (let i = 0; i < video.buffered.length; i++) {
+        if (video.buffered.start(i) <= video.currentTime + .04 && video.buffered.end(i) >= needed) return true;
+      }
+      return false;
     });
-    Promise.all(plays).then(() => {
-      if (attempt === generation) starting = false;
-    }).catch(() => {
+    if (!unfinished.length || !buffered) return;
+    playing = true;
+    const attempt = ++generation;
+    Promise.all(unfinished.map(video => video.play())).catch(() => {
       if (attempt === generation) pause();
     });
   }
 
+  function keepTogether() {
+    if (!playing) return;
+    const time = commonTime();
+    // Finished clips hold their last frame, even when the longer clips resume.
+    if (videos.every(video => video.ended) ||
+        videos.some(video => video.currentTime - Math.min(time, video.duration) > .16)) {
+      hold(time);
+      playWhenReady();
+    }
+  }
+
   videos.forEach(video => {
     video.addEventListener("canplay", playWhenReady);
+    video.addEventListener("progress", playWhenReady);
     video.addEventListener("seeked", playWhenReady);
-    video.addEventListener("ended", playWhenReady);
+    video.addEventListener("timeupdate", keepTogether);
+    video.addEventListener("ended", keepTogether);
+    video.addEventListener("waiting", () => {
+      if (playing && !video.ended && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+        hold(commonTime());
+        playWhenReady();
+      }
+    });
     video.addEventListener("error", pause);
   });
   control.addEventListener("click", () => {
@@ -88,17 +116,18 @@ function setupHeroPlayback() {
       pause();
     } else {
       if (videos.some(video => video.error)) {
-        videos.forEach(video => {
-          video.autoplay = false;
-          video.load();
-        });
+        position = 0;
+        videos.forEach(video => video.load());
       }
       wantsPlayback = true;
       updateControl();
       playWhenReady();
     }
   });
-  document.addEventListener("visibilitychange", playWhenReady);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && playing) hold(commonTime());
+    else playWhenReady();
+  });
   control.hidden = false;
   playWhenReady();
 }
