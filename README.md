@@ -23,7 +23,7 @@ For local preview, run `python -m http.server 8765` in this directory and open `
 
 The opening bottle comparison plays three muted videos at their recorded speeds. The shorter videos hold their final frames until all three restart together. The shared playback button pauses or resumes the comparison.
 
-The Demos gallery groups click-to-play recordings by task and initial configuration. Each task shares one annotated 4:3 human demonstration across its configurations. A similar layout has one square robot recording. Changed configurations show the General Context only and With Instance Context executions. Each MP4 uses a JPEG poster with the same filename stem.
+The Demos gallery groups click-to-play recordings by task and initial configuration. Each task shares one annotated 4:3 human demonstration across its configurations. A similar layout has one square robot recording. Changed configurations compare the baseline (Zero-WAM) with our full model. The videos are labeled Baseline and Ours. Each MP4 uses a JPEG poster with the same filename stem.
 
 Reported success rates and evaluation conditions are included alongside the figures and in `results.json`.
 

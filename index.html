@@ -16,7 +16,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="styles.css?v=4b59fdf5006f" rel="stylesheet"/>
-<script defer="" src="app.js?v=399e4a5b6043"></script>
+<script defer="" src="app.js?v=53cd10e2bcb6"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,22 +42,22 @@
   </div>
   <div class="hero-video-grid">
     <figure>
-      <video id="hero-miss" class="robot-video" aria-label="Bottle placement with General Context only. The bottle falls outside the basket." src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" preload="auto" muted playsinline></video>
-      <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      <video id="hero-miss" class="robot-video" aria-label="Bottle placement, baseline execution. The bottle falls outside the basket." data-method="Zero-WAM" src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" preload="auto" muted playsinline></video>
+      <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
     </figure>
     <figure>
       <video id="hero-human" class="human-video" aria-label="Human bottle placement with virtual-gripper annotation" src="demo-bottle-human.mp4" poster="demo-bottle-human.jpg" preload="auto" muted playsinline></video>
       <figcaption>Human demonstration</figcaption>
     </figure>
     <figure>
-      <video id="hero-success" class="robot-video" aria-label="Bottle placement with Instance Context. The robot places the bottle in the basket." src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" preload="auto" muted playsinline></video>
-      <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      <video id="hero-success" class="robot-video" aria-label="Bottle placement with our method. The robot places the bottle in the basket." data-method="Ours" src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" preload="auto" muted playsinline></video>
+      <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
     </figure>
   </div>
 </div>
 <div aria-label="Average task success in our evaluations" class="headline-results">
-<div><span class="metric">67.8<span>%</span></span><span class="metric-name">Held-out LIBERO</span><span class="metric-comparison">+9.1 pp over Zero-WAM</span></div>
-<div><span class="metric">62.2<span>%</span></span><span class="metric-name">SIMPLER-WidowX</span><span class="metric-comparison">+9.1 pp over Zero-WAM</span></div>
+<div><span class="metric">67.8<span>%</span></span><span class="metric-name">Held-out LIBERO</span><span class="metric-comparison">+9.2 pp over Zero-WAM</span></div>
+<div><span class="metric">62.2<span>%</span></span><span class="metric-name">SIMPLER-WidowX</span><span class="metric-comparison">+9.0 pp over Zero-WAM</span></div>
 <div><span class="metric">70.0<span>%</span></span><span class="metric-name">Physical manipulation</span><span class="metric-comparison">+7.5 pp over Zero-WAM</span></div>
 </div>
 </section>
@@ -102,22 +102,22 @@
     </div>
     <div class="execution-set" data-condition="position" hidden>
       <figure>
-        <video class="robot-video" aria-label="Bottle placement, position change, General Context only, failure" src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Bottle placement, position change, baseline execution, failure" data-method="Zero-WAM" src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Bottle placement, position change, With Instance Context, success" src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Bottle placement, position change, our method, success" data-method="Ours" src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
     <div class="execution-set" data-condition="pose" hidden>
       <figure>
-        <video class="robot-video" aria-label="Bottle placement, position and orientation change, General Context only, failure" src="demo-bottle-pose-miss.mp4" poster="demo-bottle-pose-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Bottle placement, position and orientation change, baseline execution, failure" data-method="Zero-WAM" src="demo-bottle-pose-miss.mp4" poster="demo-bottle-pose-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Bottle placement, position and orientation change, With Instance Context, success" src="demo-bottle-pose-success.mp4" poster="demo-bottle-pose-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Bottle placement, position and orientation change, our method, success" data-method="Ours" src="demo-bottle-pose-success.mp4" poster="demo-bottle-pose-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
   </div>
@@ -145,22 +145,22 @@
     </div>
     <div class="execution-set" data-condition="position" hidden>
       <figure>
-        <video class="robot-video" aria-label="Banana transfer, position change, General Context only, failure" src="demo-banana-position-miss.mp4" poster="demo-banana-position-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Banana transfer, position change, baseline execution, failure" data-method="Zero-WAM" src="demo-banana-position-miss.mp4" poster="demo-banana-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Banana transfer, position change, With Instance Context, success" src="demo-banana-position-success.mp4" poster="demo-banana-position-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Banana transfer, position change, our method, success" data-method="Ours" src="demo-banana-position-success.mp4" poster="demo-banana-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
     <div class="execution-set" data-condition="orientation" hidden>
       <figure>
-        <video class="robot-video" aria-label="Banana transfer, orientation change, General Context only, failure" src="demo-banana-orientation-miss.mp4" poster="demo-banana-orientation-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Banana transfer, orientation change, baseline execution, failure" data-method="Zero-WAM" src="demo-banana-orientation-miss.mp4" poster="demo-banana-orientation-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Banana transfer, orientation change, With Instance Context, success" src="demo-banana-orientation-success.mp4" poster="demo-banana-orientation-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Banana transfer, orientation change, our method, success" data-method="Ours" src="demo-banana-orientation-success.mp4" poster="demo-banana-orientation-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
   </div>
@@ -187,12 +187,12 @@
     </div>
     <div class="execution-set" data-condition="position" hidden>
       <figure>
-        <video class="robot-video" aria-label="Cup stacking, position change, General Context only, failure" src="demo-cup-position-miss.mp4" poster="demo-cup-position-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Cup stacking, position change, baseline execution, failure" data-method="Zero-WAM" src="demo-cup-position-miss.mp4" poster="demo-cup-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Cup stacking, position change, With Instance Context, success" src="demo-cup-position-success.mp4" poster="demo-cup-position-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Cup stacking, position change, our method, success" data-method="Ours" src="demo-cup-position-success.mp4" poster="demo-cup-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
   </div>
@@ -220,22 +220,22 @@
     </div>
     <div class="execution-set" data-condition="position" hidden>
       <figure>
-        <video class="robot-video" aria-label="Basket righting, position change, General Context only, failure" src="demo-basket-position-miss.mp4" poster="demo-basket-position-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Basket righting, position change, baseline execution, failure" data-method="Zero-WAM" src="demo-basket-position-miss.mp4" poster="demo-basket-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Basket righting, position change, With Instance Context, success" src="demo-basket-position-success.mp4" poster="demo-basket-position-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Basket righting, position change, our method, success" data-method="Ours" src="demo-basket-position-success.mp4" poster="demo-basket-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
     <div class="execution-set" data-condition="orientation" hidden>
       <figure>
-        <video class="robot-video" aria-label="Basket righting, orientation change, General Context only, failure" src="demo-basket-orientation-miss.mp4" poster="demo-basket-orientation-miss.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+        <video class="robot-video" aria-label="Basket righting, orientation change, baseline execution, failure" data-method="Zero-WAM" src="demo-basket-orientation-miss.mp4" poster="demo-basket-orientation-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
       </figure>
       <figure>
-        <video class="robot-video" aria-label="Basket righting, orientation change, With Instance Context, success" src="demo-basket-orientation-success.mp4" poster="demo-basket-orientation-success.jpg" controls muted playsinline preload="none"></video>
-        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+        <video class="robot-video" aria-label="Basket righting, orientation change, our method, success" data-method="Ours" src="demo-basket-orientation-success.mp4" poster="demo-basket-orientation-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
       </figure>
     </div>
   </div>
@@ -250,8 +250,8 @@
 </div></section>
 <section aria-labelledby="results-title" class="section-shell roomy-section" id="results"><div class="section-heading"><div><h2 id="results-title">Evaluation</h2></div><p class="section-intro">Benchmark-specific adaptation and shared evaluation settings.</p></div>
 <div aria-label="Evaluation benchmark" class="tab-list" data-tabs="results" role="tablist"><button aria-controls="result-libero" aria-selected="true" id="tab-libero" role="tab" type="button">Held-out LIBERO</button><button aria-controls="result-simpler" aria-selected="false" id="tab-simpler" role="tab" tabindex="-1" type="button">SIMPLER-WidowX</button><button aria-controls="result-physical" aria-selected="false" id="tab-physical" role="tab" tabindex="-1" type="button">Physical robot</button></div>
-<div aria-labelledby="tab-libero" class="result-panel" id="result-libero" role="tabpanel"><div class="result-feature"><div><span class="large-delta">+9.1 <small>pp</small></span><h3>Held-out task generalization</h3><p>12 held-out tasks. Largest gain on Long: +15.3 pp over Zero-WAM.</p></div><button class="image-button chart-zoom" data-caption="Held-out LIBERO task success (%)" data-zoom="results-libero.svg" type="button"><picture class="data-figure"><source height="450" media="(max-width: 600px)" srcset="results-libero-mobile.svg" width="450"/><img alt="Average held-out LIBERO success: Mimic-Video 28.2%, SimpleICL 56.7%, Zero-WAM 58.7%, Ours 67.8%" height="350" loading="lazy" src="results-libero.svg" width="980"/></picture></button></div><details class="data-details"><summary>Full results by suite <span aria-hidden="true">+</span></summary><div class="table-scroll" data-result-table="libero"></div><p class="protocol" data-protocol="libero">12 held-out tasks; 50 shared initial states per task; equal task weighting.</p></details></div>
-<div aria-labelledby="tab-simpler" class="result-panel" hidden="" id="result-simpler" role="tabpanel"><div class="result-feature"><div><span class="large-delta">+9.1 <small>pp</small></span><h3>Interaction diversity and composition</h3><p>12 tasks. Sequential stacking reaches 50.0% success.</p></div><button class="image-button chart-zoom" data-caption="SIMPLER-WidowX task success (%)" data-zoom="results-simpler.svg" type="button"><picture class="data-figure"><source height="450" media="(max-width: 600px)" srcset="results-simpler-mobile.svg" width="450"/><img alt="Overall SIMPLER-WidowX success: Mimic-Video 19.8%, SimpleICL 50.0%, Zero-WAM 53.1%, Ours 62.2%" height="350" loading="lazy" src="results-simpler.svg" width="980"/></picture></button></div><details class="data-details"><summary>Full results by task group <span aria-hidden="true">+</span></summary><div class="table-scroll" data-result-table="simpler"></div><p class="protocol" data-protocol="simpler">12 tasks, with 24 shared initial states per task. Overall weights all tasks equally.</p></details></div>
+<div aria-labelledby="tab-libero" class="result-panel" id="result-libero" role="tabpanel"><div class="result-feature"><div><span class="large-delta">+9.2 <small>pp</small></span><h3>Held-out task generalization</h3><p>12 held-out tasks. Largest gain on Long: +15.3 pp over Zero-WAM.</p></div><button class="image-button chart-zoom" data-caption="Held-out LIBERO task success (%)" data-zoom="results-libero.svg" type="button"><picture class="data-figure"><source height="450" media="(max-width: 600px)" srcset="results-libero-mobile.svg" width="450"/><img alt="Average held-out LIBERO success: Mimic-Video 28.2%, SimpleICL 56.7%, Zero-WAM 58.7%, Ours 67.8%" height="350" loading="lazy" src="results-libero.svg" width="980"/></picture></button></div><details class="data-details"><summary>Full results by suite <span aria-hidden="true">+</span></summary><div class="table-scroll" data-result-table="libero"></div><p class="protocol" data-protocol="libero">12 held-out tasks; 50 shared initial states per task; equal task weighting.</p></details></div>
+<div aria-labelledby="tab-simpler" class="result-panel" hidden="" id="result-simpler" role="tabpanel"><div class="result-feature"><div><span class="large-delta">+9.0 <small>pp</small></span><h3>Interaction diversity and composition</h3><p>12 tasks. Sequential stacking reaches 50.0% success.</p></div><button class="image-button chart-zoom" data-caption="SIMPLER-WidowX task success (%)" data-zoom="results-simpler.svg" type="button"><picture class="data-figure"><source height="450" media="(max-width: 600px)" srcset="results-simpler-mobile.svg" width="450"/><img alt="Overall SIMPLER-WidowX success: Mimic-Video 19.8%, SimpleICL 50.0%, Zero-WAM 53.1%, Ours 62.2%" height="350" loading="lazy" src="results-simpler.svg" width="980"/></picture></button></div><details class="data-details"><summary>Full results by task group <span aria-hidden="true">+</span></summary><div class="table-scroll" data-result-table="simpler"></div><p class="protocol" data-protocol="simpler">12 tasks, with 24 shared initial states per task. Overall weights all tasks equally.</p></details></div>
 <div aria-labelledby="tab-physical" class="result-panel" hidden="" id="result-physical" role="tabpanel"><div class="result-feature"><div><span class="large-delta">+7.5 <small>pp</small></span><h3>Physical execution on PiPER-X</h3><p>Four tasks, with the highest success on each.</p></div><button class="image-button chart-zoom" data-caption="Physical manipulation task success (%)" data-zoom="results-physical.svg" type="button"><picture class="data-figure"><source height="450" media="(max-width: 600px)" srcset="results-physical-mobile.svg" width="450"/><img alt="Average physical-task success: Mimic-Video 28.5%, SimpleICL 57.5%, Zero-WAM 62.5%, Ours 70.0%" height="350" loading="lazy" src="results-physical.svg" width="980"/></picture></button></div><details class="data-details"><summary>Full results by physical task <span aria-hidden="true">+</span></summary><div class="table-scroll" data-result-table="physical"></div><p class="protocol" data-protocol="physical">Five demonstrations crossed with ten initial configurations: 50 trials per task and method.</p></details></div>
 <p class="caption">Success rates (%) · gains in percentage points. <a download="" href="results.json">Reported numbers</a>.</p>
 </section>
@@ -294,9 +294,10 @@
   </figure>
   <p class="caption">Figure S1 · Both rollouts share the demonstration, initial scene state, and random seed.</p>
   <figure class="paper-figure carton-original">
-    <button class="image-button" type="button" aria-label="Enlarge Figure S1 panels a to c" data-zoom="figure-s1-original-a-c.webp" data-caption="Figure S1 (a)–(c)">
+    <button class="image-button" type="button" aria-label="Enlarge Figure S1 panels a to c" data-zoom="figure-s1-original-a-c.webp" data-caption="Figure S1 (a)–(c) · Text readout for analysis only.">
       <img src="figure-s1-original-a-c.webp" width="2096" height="1798" loading="lazy" decoding="async" alt="Figure S1 panels (a)–(c). General-only preplay and execution, human demonstration with virtual gripper and Instance readout, and Instance-refined prediction and execution."/>
     </button>
+    <figcaption>Panel (b) · Text readout for analysis only.</figcaption>
   </figure>
 </article>
 <div class="attention-block"><div><h3>Attention to the interaction</h3><p>Example: our rollout concentrates attention near the gripper–object interaction.</p><p class="caption">WAM video-branch attention. Dashed circles: end effector.</p></div><button class="image-button" data-caption="WAM attention to current observations: failed without-preplay rollout and successful Ours rollout. Dashed circles mark the end effector." data-zoom="attention-preplay.webp" type="button"><img alt="Attention visualization comparing a failed rollout without preplay with a successful rollout using our method" height="1625" loading="lazy" src="attention-preplay.webp" width="2400"/></button></div>

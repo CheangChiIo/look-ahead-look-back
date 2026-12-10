@@ -213,7 +213,7 @@ imageDialog.addEventListener("click", event => {
   }
 });
 
-function makeTable(caption, columns, names, rows) {
+function makeTable(caption, columns, names, rows, decimalPlaces = 1) {
   const table = document.createElement("table");
   const title = document.createElement("caption");
   title.textContent = caption;
@@ -236,7 +236,7 @@ function makeTable(caption, columns, names, rows) {
     tr.append(th);
     rows[index].forEach(value => {
       const td = tr.insertCell();
-      td.textContent = Number(value).toFixed(1);
+      td.textContent = Number(value).toFixed(decimalPlaces);
     });
   });
   return table;
@@ -250,7 +250,7 @@ fetch("results.json").then(response => {
     document.querySelector(`[data-protocol="${key}"]`).textContent = benchmark.protocol;
   });
   document.getElementById("ablation-table").append(makeTable("LIBERO-Long · complete-task success (%)", ["Task 4", "Task 7", "Task 8", "Average"], data.ablations.variants, data.ablations.per_task.map((row,i) => [...row,data.ablations.success[i]])));
-  document.getElementById("stage-table").append(makeTable("Independent stage continuation success (%)", data.stages.names, ["Without preplay", "Ours"], [data.stages.without_preplay,data.stages.ours]));
+  document.getElementById("stage-table").append(makeTable("Independent stage continuation success (%)", data.stages.names, ["Without preplay", "Ours"], [data.stages.without_preplay,data.stages.ours], 0));
 }).catch(() => {
   document.querySelectorAll("[data-result-table], #ablation-table, #stage-table").forEach(container => {
     const link = document.createElement("a");
