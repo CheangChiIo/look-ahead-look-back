@@ -15,15 +15,16 @@
 <meta content="https://cheangchiio.github.io/look-ahead-look-back/" property="og:url"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="styles.css?v=4b59fdf5006f" rel="stylesheet"/>
-<script defer="" src="app.js?v=53cd10e2bcb6"></script>
+<link href="styles.css?v=90bdc7497a62" rel="stylesheet"/>
+<script defer="" src="app.js?v=6caf6cbdbc60"></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="nav-wrap">
 <a aria-label="Look Ahead to Look Back home" class="wordmark" href="#top"><span>Look Ahead<br/><b>to Look Back</b></span></a>
-<nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#idea">The idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
+<button class="section-toggle" type="button" aria-controls="section-links" aria-expanded="false" hidden>Sections</button>
+<nav id="section-links" aria-label="Main navigation"><a href="#demos">Demos</a><a href="#idea">The idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a></nav>
 </div>
 </header>
 <main id="main">
@@ -44,14 +45,17 @@
     <figure>
       <video id="hero-miss" class="robot-video" aria-label="Bottle placement, baseline execution. The bottle falls outside the basket." data-method="Zero-WAM" src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" preload="auto" muted playsinline></video>
       <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> Baseline</figcaption>
+      <button class="hero-expand" type="button" aria-label="Enlarge baseline video" aria-haspopup="dialog" aria-controls="clip-dialog" hidden></button>
     </figure>
     <figure>
       <video id="hero-human" class="human-video" aria-label="Human bottle placement with virtual-gripper annotation" src="demo-bottle-human.mp4" poster="demo-bottle-human.jpg" preload="auto" muted playsinline></video>
       <figcaption>Human demonstration</figcaption>
+      <button class="hero-expand" type="button" aria-label="Enlarge human demonstration" aria-haspopup="dialog" aria-controls="clip-dialog" hidden></button>
     </figure>
     <figure>
       <video id="hero-success" class="robot-video" aria-label="Bottle placement with our method. The robot places the bottle in the basket." data-method="Ours" src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" preload="auto" muted playsinline></video>
       <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> Ours</figcaption>
+      <button class="hero-expand" type="button" aria-label="Enlarge our robot execution" aria-haspopup="dialog" aria-controls="clip-dialog" hidden></button>
     </figure>
   </div>
 </div>
@@ -260,7 +264,7 @@
 <div class="analysis-grid"><article class="analysis-panel"><h3>Context and representation</h3><p>Preplay: +10.0 pp. Virtual-gripper annotation: +26.0 pp.</p><button class="image-button chart-zoom" data-caption="LIBERO-Long complete-task success (%)" data-zoom="context-ablations.svg" type="button"><picture class="data-figure"><source height="680" media="(max-width: 600px)" srcset="context-ablations-mobile.svg" width="450"/><img alt="LIBERO-Long complete-task success: Base WAM 16.7%, General only 32.7%, Instance only 44.0%, without preplay 51.3%, without gripper annotation 35.3%, Ours 61.3%" height="440" loading="lazy" src="context-ablations.svg" width="980"/></picture></button><p class="caption">3 tasks × 50 complete rollouts per task and variant.</p><details class="data-details"><summary>Per-task ablation results <span aria-hidden="true">+</span></summary><div class="table-scroll" id="ablation-table"></div></details></article><article class="analysis-panel"><h3>Where the gains occur</h3><p>Largest gains: second-object grasping (+18 pp) and joint-goal completion (+19 pp).</p><button class="image-button chart-zoom" data-caption="Independent stage continuation success (%)" data-zoom="stage-continuations.svg" type="button"><picture class="data-figure"><source height="640" media="(max-width: 600px)" srcset="stage-continuations-mobile.svg" width="450"/><img alt="Without preplay versus Ours stage success: first grasp 78 versus 84%, first placement 71 versus 79%, second grasp 68 versus 86%, joint-goal completion 62 versus 81%" height="410" loading="lazy" src="stage-continuations.svg" width="1060"/></picture></button><p class="caption">Independent expert-initialized continuations; 150 matched starts per stage and method.</p><details class="data-details"><summary>Stage continuation data <span aria-hidden="true">+</span></summary><div class="table-scroll" id="stage-table"></div></details></article></div>
 <article class="carton-case" id="carton-transfer" aria-labelledby="carton-transfer-title">
   <div class="subsection-heading">
-    <h3 id="carton-transfer-title">Recovering a missed grasp</h3>
+    <h3 id="carton-transfer-title">Avoiding a missed grasp</h3>
     <p>In the LIBERO-Object task "Pick up the milk and place it in the basket", the robot must pick up the milk carton on the right and place it in the basket.</p>
   </div>
   <figure class="carton-sequence">
@@ -313,7 +317,8 @@
   url={https://cheangchiio.github.io/look-ahead-look-back/}
 }</pre><p aria-live="polite" class="caption" id="copy-status" role="status"></p></div></section>
 </main>
-<footer class="site-footer"><div class="section-shell"><p><b>Look Ahead to Look Back</b><br/>University of Macau · 2026</p><p><a href="https://github.com/CheangChiIo/look-ahead-look-back">Website source </a><a href="https://openreview.net/profile?id=~Ziyao_Zheng1">Contact </a></p></div></footer>
-<dialog aria-label="Enlarged research figure" id="image-dialog"><div class="dialog-toolbar"><p id="dialog-caption"></p><button aria-label="Close enlarged figure" id="close-image" type="button">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image-wrap"><img alt="Enlarged research figure" id="dialog-image"/></div></dialog>
+<footer class="site-footer"><div class="section-shell"><p><b>Look Ahead to Look Back</b><br/>University of Macau · 2026</p><p><a href="https://github.com/CheangChiIo/look-ahead-look-back">Website source </a><a href="mailto:mc63864@um.edu.mo">contact: mc63864@um.edu.mo</a></p></div></footer>
+<dialog aria-label="Enlarged research figure" id="image-dialog"><div class="dialog-toolbar"><p id="dialog-caption"></p><button class="chart-scale" type="button">Zoom in</button><button aria-label="Close enlarged figure" id="close-image" type="button">Close <span aria-hidden="true">×</span></button></div><div class="dialog-image-wrap"><picture><img alt="Enlarged research figure" id="dialog-image"/></picture></div></dialog>
+<dialog id="clip-dialog" aria-labelledby="clip-caption"><div class="dialog-toolbar"><p id="clip-caption"></p><button aria-label="Close enlarged video" type="button" autofocus>Close <span aria-hidden="true">×</span></button></div><div class="clip-frame"></div></dialog>
 </body>
 </html>

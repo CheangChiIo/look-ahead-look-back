@@ -1,6 +1,7 @@
 "use strict";
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const smallScreen = window.matchMedia("(max-width: 760px)");
 const activeMotions = new Map();
 const activatedPanels = new WeakSet();
 
@@ -31,17 +32,54 @@ document.addEventListener("focusin", event => {
   });
 });
 
+function setupSectionMenu() {
+  const toggle = document.querySelector(".section-toggle");
+  const nav = document.getElementById(toggle.getAttribute("aria-controls"));
+  const wrap = toggle.parentElement;
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+  wrap.addEventListener("click", event => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  for (const type of ["click", "focusin"]) document.addEventListener(type, event => {
+    if (isOpen() && !wrap.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  smallScreen.addEventListener("change", () => setOpen(false));
+  toggle.hidden = false;
+}
+setupSectionMenu();
+
+function closeOnBackdrop(dialog) {
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+}
+
 function setupHeroPlayback() {
-  const videos = [...document.querySelectorAll(".hero-video-grid video")];
+  const grid = document.querySelector(".hero-video-grid");
+  const videos = [...grid.querySelectorAll("video")];
   const control = document.getElementById("hero-playback");
-  let wantsPlayback = true;
+  const clipDialog = document.getElementById("clip-dialog");
+  let manualPlayback = null;
+  const wantsPlayback = () => manualPlayback ?? !(smallScreen.matches && motionPreference.matches);
+  const gridBounds = grid.getBoundingClientRect();
+  let inView = gridBounds.bottom > 66 && gridBounds.top < window.innerHeight;
   let playing = false;
   let position = 0;
   let generation = 0;
 
   function updateControl() {
-    control.textContent = wantsPlayback ? "Pause videos" : "Play videos";
-    control.toggleAttribute("data-paused", !wantsPlayback);
+    control.textContent = wantsPlayback() ? "Pause videos" : "Play videos";
+    control.toggleAttribute("data-paused", !wantsPlayback());
   }
 
   function commonTime() {
@@ -62,13 +100,13 @@ function setupHeroPlayback() {
   }
 
   function pause() {
-    wantsPlayback = false;
+    manualPlayback = false;
     hold(commonTime());
     updateControl();
   }
 
   function playWhenReady() {
-    if (!wantsPlayback || playing || document.hidden) return;
+    if (!wantsPlayback() || playing || document.hidden || clipDialog.open || (smallScreen.matches && !inView)) return;
     const unfinished = videos.filter(video => !Number.isFinite(video.duration) || position < video.duration - .0001);
     const buffered = unfinished.every(video => {
       if (video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return false;
@@ -84,6 +122,15 @@ function setupHeroPlayback() {
     Promise.all(unfinished.map(video => video.play())).catch(() => {
       if (attempt === generation) pause();
     });
+  }
+
+  function syncPlayback() {
+    if (!wantsPlayback() || document.hidden || clipDialog.open || (smallScreen.matches && !inView)) {
+      if (playing) hold(commonTime());
+    } else {
+      playWhenReady();
+    }
+    updateControl();
   }
 
   function keepTogether() {
@@ -112,24 +159,81 @@ function setupHeroPlayback() {
     video.addEventListener("error", pause);
   });
   control.addEventListener("click", () => {
-    if (wantsPlayback) {
+    if (wantsPlayback()) {
       pause();
     } else {
       if (videos.some(video => video.error)) {
         position = 0;
         videos.forEach(video => video.load());
       }
-      wantsPlayback = true;
+      manualPlayback = true;
       updateControl();
       playWhenReady();
     }
   });
+  if (typeof IntersectionObserver === "function") {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .01;
+      if (smallScreen.matches) syncPlayback();
+    }, {rootMargin: "-66px 0px 0px 0px", threshold: .01});
+    observer.observe(grid);
+  } else {
+    inView = true;
+  }
+  motionPreference.addEventListener("change", () => {
+    if (!smallScreen.matches) return;
+    if (motionPreference.matches && manualPlayback === true) manualPlayback = null;
+    syncPlayback();
+  });
+  smallScreen.addEventListener("change", () => {
+    if (!smallScreen.matches && clipDialog.open) clipDialog.close();
+    if (smallScreen.matches && motionPreference.matches && manualPlayback === true) manualPlayback = null;
+    syncPlayback();
+  });
+  // An enlarged clip has independent native controls. The comparison holds its place.
+  grid.querySelectorAll(".hero-expand").forEach(button => {
+    if (typeof clipDialog.showModal !== "function") return;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      if (!smallScreen.matches || clipDialog.open) return;
+      const figure = button.closest("figure");
+      const source = figure.querySelector("video");
+      const startTime = source.ended ? 0 : source.currentTime;
+      const player = document.createElement("video");
+      player.controls = true;
+      player.muted = true;
+      player.playsInline = true;
+      player.width = source.videoWidth || (source.classList.contains("human-video") ? 640 : 480);
+      player.height = source.videoHeight || 480;
+      player.setAttribute("aria-label", source.getAttribute("aria-label"));
+      player.poster = source.poster;
+      player.src = source.currentSrc || source.src;
+      clipDialog.querySelector(".clip-frame").append(player);
+      document.getElementById("clip-caption").textContent = figure.querySelector("figcaption").textContent.trim();
+      clipDialog.showModal();
+      syncPlayback();
+      if (startTime) player.currentTime = startTime;
+      if (wantsPlayback()) player.play().catch(() => {});
+    });
+  });
+  clipDialog.querySelector("button").addEventListener("click", () => clipDialog.close());
+  closeOnBackdrop(clipDialog);
+  clipDialog.addEventListener("close", () => {
+    const player = clipDialog.querySelector("video");
+    if (player) {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+      player.remove();
+    }
+    syncPlayback();
+  });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && playing) hold(commonTime());
-    else playWhenReady();
+    if (document.hidden) clipDialog.querySelector("video")?.pause();
+    syncPlayback();
   });
   control.hidden = false;
-  playWhenReady();
+  syncPlayback();
 }
 setupHeroPlayback();
 
@@ -199,19 +303,36 @@ document.addEventListener("visibilitychange", () => {
 
 const imageDialog = document.getElementById("image-dialog");
 const enlargedImage = document.getElementById("dialog-image");
+const chartScale = imageDialog.querySelector(".chart-scale");
+const imageWrap = imageDialog.querySelector(".dialog-image-wrap");
+function fitChart() {
+  imageDialog.removeAttribute("data-magnified");
+  chartScale.textContent = "Zoom in";
+  imageWrap.scrollLeft = 0;
+  imageDialog.scrollTop = 0;
+}
+chartScale.addEventListener("click", () => {
+  if (imageDialog.hasAttribute("data-magnified")) fitChart();
+  else {
+    imageDialog.setAttribute("data-magnified", "");
+    chartScale.textContent = "Fit to screen";
+  }
+});
+smallScreen.addEventListener("change", fitChart);
 document.querySelectorAll("[data-zoom]").forEach(button => button.addEventListener("click", () => {
+  const chart = button.classList.contains("chart-zoom");
+  imageDialog.toggleAttribute("data-chart", chart);
+  enlargedImage.parentElement.querySelector("source")?.remove();
+  const source = chart && button.querySelector("picture source");
+  if (source) enlargedImage.before(source.cloneNode(false));
   enlargedImage.src = button.dataset.zoom;
   enlargedImage.alt = button.querySelector("img")?.alt || "Research figure";
   document.getElementById("dialog-caption").textContent = button.dataset.caption || enlargedImage.alt;
   imageDialog.showModal();
+  fitChart();
 }));
 document.getElementById("close-image").addEventListener("click", () => imageDialog.close());
-imageDialog.addEventListener("click", event => {
-  if (event.target === imageDialog) {
-    const box = imageDialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) imageDialog.close();
-  }
-});
+closeOnBackdrop(imageDialog);
 
 function makeTable(caption, columns, names, rows, decimalPlaces = 1) {
   const table = document.createElement("table");
