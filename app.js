@@ -31,15 +31,92 @@ document.addEventListener("focusin", event => {
   });
 });
 
-function loadVideos(container) {
-  container.querySelectorAll("video[data-src]").forEach(video => {
-    if (!video.getAttribute("src")) {
-      video.src = video.dataset.src;
-      video.preload = "metadata";
-      video.load();
+function setupHeroPlayback() {
+  const videos = [...document.querySelectorAll(".hero-video-grid video")];
+  const control = document.getElementById("hero-playback");
+  let wantsPlayback = true;
+  let starting = false;
+  let generation = 0;
+
+  function updateControl() {
+    control.textContent = wantsPlayback ? "Pause videos" : "Play videos";
+    control.toggleAttribute("data-paused", !wantsPlayback);
+  }
+
+  function pause() {
+    wantsPlayback = false;
+    generation++;
+    starting = false;
+    videos.forEach(video => video.pause());
+    updateControl();
+  }
+
+  function playWhenReady() {
+    if (!wantsPlayback || starting || document.hidden) return;
+    if (videos.every(video => video.ended)) {
+      // A shorter clip stays on its last frame until this common rewind.
+      videos.forEach(video => { video.currentTime = 0; });
+      return;
+    }
+    const unfinished = videos.filter(video => !video.ended);
+    if (unfinished.some(video => video.seeking || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA)) return;
+    const waiting = unfinished.filter(video => video.paused);
+    if (!waiting.length) return;
+
+    starting = true;
+    const attempt = ++generation;
+    // Attaching autoplay only when all clips are buffered prevents an early solo start.
+    const plays = waiting.map(video => {
+      video.autoplay = true;
+      return video.play();
+    });
+    Promise.all(plays).then(() => {
+      if (attempt === generation) starting = false;
+    }).catch(() => {
+      if (attempt === generation) pause();
+    });
+  }
+
+  videos.forEach(video => {
+    video.addEventListener("canplay", playWhenReady);
+    video.addEventListener("seeked", playWhenReady);
+    video.addEventListener("ended", playWhenReady);
+    video.addEventListener("error", pause);
+  });
+  control.addEventListener("click", () => {
+    if (wantsPlayback) {
+      pause();
+    } else {
+      if (videos.some(video => video.error)) {
+        videos.forEach(video => {
+          video.autoplay = false;
+          video.load();
+        });
+      }
+      wantsPlayback = true;
+      updateControl();
+      playWhenReady();
     }
   });
+  document.addEventListener("visibilitychange", playWhenReady);
+  control.hidden = false;
+  playWhenReady();
 }
+setupHeroPlayback();
+
+document.querySelectorAll("[data-layout-select]").forEach(select => {
+  const gallery = document.getElementById(select.getAttribute("aria-controls"));
+  function showConfiguration() {
+    gallery.querySelectorAll("[data-condition]").forEach(group => {
+      group.hidden = group.dataset.condition !== select.value;
+      if (group.hidden) group.querySelectorAll("video").forEach(video => video.pause());
+    });
+    gallery.classList.toggle("single-execution", select.value === "reference");
+  }
+  select.addEventListener("change", showConfiguration);
+  showConfiguration();
+});
+
 document.querySelectorAll("[data-tabs]").forEach(list => {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
   function activate(selected, focus = false) {
@@ -56,12 +133,9 @@ document.querySelectorAll("[data-tabs]").forEach(list => {
           if (panel.contains(element)) animation.cancel();
         });
       }
-      if (active) {
-        loadVideos(panel);
-        if (changed) {
-          activatedPanels.add(panel);
-          playEntry(panel, {distance: 6, duration: 240});
-        }
+      if (active && changed) {
+        activatedPanels.add(panel);
+        playEntry(panel, {distance: 6, duration: 240});
       }
     });
     if (focus) selected.focus();
@@ -81,26 +155,17 @@ document.querySelectorAll("[data-tabs]").forEach(list => {
     });
   });
 });
-document.querySelectorAll("details").forEach(details => details.addEventListener("toggle", () => {
-  if (details.open) loadVideos(details);
-  else details.querySelectorAll("video").forEach(video => video.pause());
-}));
-
-const mediaObserver = new IntersectionObserver(entries => {
-  entries.forEach(({target, isIntersecting}) => {
-    if (isIntersecting) {
-      if (target.dataset.src && !target.getAttribute("src")) {
-        target.src = target.dataset.src;
-        target.preload = "metadata";
-        target.load();
-      }
-    }
-    if (!isIntersecting) target.pause();
-  });
-}, {threshold: .15});
-document.querySelectorAll("video").forEach(video => mediaObserver.observe(video));
+const manualVideos = document.querySelectorAll("video[controls]");
+if (typeof IntersectionObserver === "function") {
+  const mediaObserver = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) target.pause();
+    });
+  }, {threshold: .15});
+  manualVideos.forEach(video => mediaObserver.observe(video));
+}
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) document.querySelectorAll("video").forEach(video => video.pause());
+  if (document.hidden) manualVideos.forEach(video => video.pause());
 });
 
 const imageDialog = document.getElementById("image-dialog");
@@ -186,12 +251,10 @@ document.getElementById("copy-citation").addEventListener("click", async () => {
 if (typeof IntersectionObserver === "function") {
   const entrances = new Map();
   document.querySelectorAll([
-    ".hero-sequence-grid", ".headline-results", ".section-heading",
+    ".hero-video-grid", ".headline-results", ".section-heading",
     ".task-panel:not([hidden]) .demo-grid",
     ".result-panel:not([hidden]) .result-feature",
-    ".configuration-block .subsection-heading",
-    ".configuration-block [role=tabpanel]:not([hidden])",
-    ".failure-analysis", ".method-section > .section-shell > .paper-figure",
+    ".method-section > .section-shell > .paper-figure",
     ".representation-grid", ".analysis-panel", ".attention-block",
     ".download-row", ".citation-box"
   ].join(",")).forEach(element => entrances.set(element, 0));

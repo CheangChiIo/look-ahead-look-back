@@ -35,11 +35,25 @@
 <span class="author-note" id="equal-contribution"><span aria-hidden="true">*</span> Equal contribution.</span></div>
 <p class="affiliation">University of Macau</p>
 <div class="resource-links"><a class="text-link" href="#demos">Explore the demos </a></div>
-<div class="hero-sequences">
-<div class="hero-sequence-grid">
-<figure><div class="media-label">Human demonstration</div><button class="image-button recording-sequence" data-caption="Human grasps a bottle and moves it into a basket, with a virtual-gripper overlay. Six source frames, ordered left to right, then top to bottom." data-zoom="annotated-demo-sequence.webp" type="button"><picture><source height="1056" media="(max-width: 760px)" srcset="annotated-demo-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Human grasps a bottle and moves it into a basket, with a virtual-gripper overlay" decoding="async" height="708" src="annotated-demo-sequence.webp" width="1608"/></picture></button></figure>
-<figure><div class="media-label">Robot execution</div><button class="image-button recording-sequence" data-caption="Physical PiPER-X robot grasps the bottle and places it into the basket. Six source frames, ordered left to right, then top to bottom." data-zoom="bottle-icl-sequence.webp" type="button"><picture><source height="1056" media="(max-width: 760px)" srcset="bottle-icl-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Physical PiPER-X robot grasps the bottle and places it into the basket" decoding="async" height="708" src="bottle-icl-sequence.webp" width="1608"/></picture></button></figure>
-</div>
+<div class="hero-comparison" role="group" aria-label="Bottle placement after a position change">
+  <div class="comparison-tools">
+    <p>Bottle placement <span>Position change</span></p>
+    <button class="playback-button" type="button" id="hero-playback" aria-controls="hero-miss hero-human hero-success" hidden>Pause videos</button>
+  </div>
+  <div class="hero-video-grid">
+    <figure>
+      <video id="hero-miss" class="robot-video" aria-label="Bottle placement with General Context only. The bottle falls outside the basket." src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" preload="auto" muted playsinline></video>
+      <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+    </figure>
+    <figure>
+      <video id="hero-human" class="human-video" aria-label="Human bottle placement with virtual-gripper annotation" src="demo-bottle-human.mp4" poster="demo-bottle-human.jpg" preload="auto" muted playsinline></video>
+      <figcaption>Human demonstration</figcaption>
+    </figure>
+    <figure>
+      <video id="hero-success" class="robot-video" aria-label="Bottle placement with Instance Context. The robot places the bottle in the basket." src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" preload="auto" muted playsinline></video>
+      <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+    </figure>
+  </div>
 </div>
 <div aria-label="Average task success in our evaluations" class="headline-results">
 <div><span class="metric">67.8<span>%</span></span><span class="metric-name">Held-out LIBERO</span><span class="metric-comparison">+9.1 pp over Zero-WAM</span></div>
@@ -59,21 +73,178 @@
 </section>
 <section aria-labelledby="demos-title" class="section-shell roomy-section" id="demos">
 <div class="section-heading"><div><h2 id="demos-title">Real-world manipulation</h2></div><p class="section-intro">5 demonstrations × 10 initial configurations per task.</p></div>
-<div aria-label="Physical manipulation tasks" class="tab-list" data-tabs="tasks" role="tablist"><button aria-controls="task-bottle" aria-selected="true" id="tab-bottle" role="tab" type="button">Bottle placement</button><button aria-controls="task-banana" aria-selected="false" id="tab-banana" role="tab" tabindex="-1" type="button">Banana retrieval</button><button aria-controls="task-cup" aria-selected="false" id="tab-cup" role="tab" tabindex="-1" type="button">Cup stacking</button><button aria-controls="task-basket" aria-selected="false" id="tab-basket" role="tab" tabindex="-1" type="button">Basket righting</button></div>
-<div aria-labelledby="tab-bottle" class="task-panel" id="task-bottle" role="tabpanel"><div class="task-summary"><h3>Place the bottle inside the basket.</h3><span class="task-score">70% task success</span></div><div class="demo-grid"><figure><figcaption>Human RGB demonstration</figcaption><button class="image-button recording-sequence" data-caption="Human bottle placement demonstration. Six source frames, ordered left to right, then top to bottom." data-zoom="bottle-human-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="bottle-human-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Human bottle placement demonstration" decoding="async" height="904" loading="lazy" src="bottle-human-sequence.webp" width="1608"/></picture></button></figure><figure><figcaption>Robot execution</figcaption><button class="image-button recording-sequence" data-caption="Robot bottle placement execution. Six source frames, ordered left to right, then top to bottom." data-zoom="bottle-robot-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="bottle-robot-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Robot bottle placement execution" decoding="async" height="904" loading="lazy" src="bottle-robot-sequence.webp" width="1608"/></picture></button></figure></div></div>
-<div aria-labelledby="tab-banana" class="task-panel" hidden="" id="task-banana" role="tabpanel"><div class="task-summary"><h3>Transfer the banana from the plate to the basket.</h3><span class="task-score">66% task success</span></div><div class="demo-grid"><figure><figcaption>Human RGB demonstration</figcaption><button class="image-button recording-sequence" data-caption="Human banana transfer demonstration. Six source frames, ordered left to right, then top to bottom." data-zoom="banana-human-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="banana-human-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Human banana transfer demonstration" decoding="async" height="904" loading="lazy" src="banana-human-sequence.webp" width="1608"/></picture></button></figure><figure class="sequence-feature"><figcaption>Robot execution · orientation-change keyframes</figcaption><button class="image-button recording-sequence" data-caption="Ours: banana transfer after an orientation change. Original keyframe order; left to right, then top to bottom." data-zoom="banana-orientation-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="banana-orientation-sequence-mobile.webp" width="1076"/><img alt="Six ordered original keyframes of our successful banana transfer after an orientation change" decoding="async" height="904" loading="lazy" src="banana-orientation-sequence.webp" width="1608"/></picture></button></figure></div></div>
-<div aria-labelledby="tab-cup" class="task-panel" hidden="" id="task-cup" role="tabpanel"><div class="task-summary"><h3>Stack the two red cups.</h3><span class="task-score">64% task success</span></div><div class="demo-grid"><figure><figcaption>Human RGB demonstration</figcaption><button class="image-button recording-sequence" data-caption="Human cup stacking demonstration. Six source frames, ordered left to right, then top to bottom." data-zoom="cup-human-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="cup-human-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Human cup stacking demonstration" decoding="async" height="904" loading="lazy" src="cup-human-sequence.webp" width="1608"/></picture></button></figure><figure><figcaption>Robot execution</figcaption><button class="image-button recording-sequence" data-caption="Robot cup stacking execution. Six source frames, ordered left to right, then top to bottom." data-zoom="cup-robot-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="cup-robot-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Robot cup stacking execution" decoding="async" height="904" loading="lazy" src="cup-robot-sequence.webp" width="1608"/></picture></button></figure></div></div>
-<div aria-labelledby="tab-basket" class="task-panel" hidden="" id="task-basket" role="tabpanel"><div class="task-summary"><h3>Return the tipped basket to its upright position.</h3><span class="task-score">80% task success</span></div><div class="demo-grid"><figure><figcaption>Human RGB demonstration</figcaption><button class="image-button recording-sequence" data-caption="Human basket righting demonstration. Six source frames, ordered left to right, then top to bottom." data-zoom="basket-human-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="basket-human-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Human basket righting demonstration" decoding="async" height="904" loading="lazy" src="basket-human-sequence.webp" width="1608"/></picture></button></figure><figure><figcaption>Robot execution</figcaption><button class="image-button recording-sequence" data-caption="Robot basket righting execution. Six source frames, ordered left to right, then top to bottom." data-zoom="basket-robot-sequence.webp" type="button"><picture><source height="1350" media="(max-width: 760px)" srcset="basket-robot-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Robot basket righting execution" decoding="async" height="904" loading="lazy" src="basket-robot-sequence.webp" width="1608"/></picture></button></figure></div></div>
-<div class="configuration-block" id="configuration"><div class="subsection-heading"><div><h3>Adapting to new object configurations</h3></div><p>Same demonstration; changed object position or orientation.</p></div><div aria-label="Banana configuration comparison" class="tab-list tab-list-small" data-tabs="configuration" role="tablist"><button aria-controls="case-position" aria-selected="true" id="tab-position" role="tab" type="button">Position change</button><button aria-controls="case-orientation" aria-selected="false" id="tab-orientation" role="tab" tabindex="-1" type="button">Orientation change</button></div>
-<div aria-labelledby="tab-position" id="case-position" role="tabpanel"><figure class="sequence-row"><figcaption><b>Robot execution</b><span class="outcome outcome-success">Successful</span></figcaption><button class="image-button" data-caption="Ours: successful banana transfer after a position change." data-zoom="banana-position-success.webp" type="button"><img alt="Six keyframes of our successful banana transfer under a position change" height="300" loading="lazy" src="banana-position-success.webp" width="2440"/></button></figure></div>
-<div aria-labelledby="tab-orientation" hidden="" id="case-orientation" role="tabpanel"><figure class="sequence-row"><figcaption><b>Robot execution</b><span class="outcome outcome-success">Successful</span></figcaption><button class="image-button" data-caption="Ours: successful banana transfer after an orientation change." data-zoom="banana-orientation-success.webp" type="button"><img alt="Six keyframes of our successful banana transfer under an orientation change" height="300" loading="lazy" src="banana-orientation-success.webp" width="2440"/></button></figure></div>
+<div class="tab-list" data-tabs="tasks" role="tablist" aria-label="Physical manipulation tasks">
+  <button role="tab" type="button" id="tab-bottle" aria-controls="task-bottle" aria-selected="true">Bottle placement</button>
+  <button role="tab" type="button" id="tab-banana" aria-controls="task-banana" aria-selected="false" tabindex="-1">Banana transfer</button>
+  <button role="tab" type="button" id="tab-cup" aria-controls="task-cup" aria-selected="false" tabindex="-1">Cup stacking</button>
+  <button role="tab" type="button" id="tab-basket" aria-controls="task-basket" aria-selected="false" tabindex="-1">Basket righting</button>
 </div>
-<section aria-labelledby="failure-title" class="failure-analysis" id="execution-example"><div class="subsection-heading"><div><h3 id="failure-title">When the grasp does not form.</h3></div></div><div class="demo-grid"><figure><figcaption>Without demonstration context</figcaption><button class="image-button recording-sequence" data-caption="Bottle remains on the table when execution does not establish a grasp. Six source frames, ordered left to right, then top to bottom." data-zoom="without-icl-sequence.webp" type="button"><picture><source height="1056" media="(max-width: 760px)" srcset="without-icl-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Bottle remains on the table when execution does not establish a grasp" decoding="async" height="708" loading="lazy" src="without-icl-sequence.webp" width="1608"/></picture></button><p class="execution-outcome">Bottle remains on the table</p></figure><figure><figcaption>With our context acquisition</figcaption><button class="image-button recording-sequence" data-caption="Our context-conditioned execution grasps the bottle and places it into the basket. Six source frames, ordered left to right, then top to bottom." data-zoom="bottle-icl-sequence.webp" type="button"><picture><source height="1056" media="(max-width: 760px)" srcset="bottle-icl-sequence-mobile.webp" width="1076"/><img alt="Six chronological frames: Our context-conditioned execution grasps the bottle and places it into the basket" decoding="async" height="708" loading="lazy" src="bottle-icl-sequence.webp" width="1608"/></picture></button><p class="execution-outcome">Bottle placed in the basket</p></figure></div><p class="caption">Different viewpoints and initial object layouts.</p></section>
+<div class="task-panel" id="task-bottle" role="tabpanel" aria-labelledby="tab-bottle">
+  <div class="task-summary"><h3>Place the bottle inside the basket.</h3><span class="task-score">70% task success</span></div>
+  <div class="layout-picker">
+    <label for="layout-bottle">Initial configuration</label>
+    <select id="layout-bottle" aria-controls="gallery-bottle" data-layout-select>
+      <option value="reference">Similar layout</option>
+      <option value="position">Position change</option>
+      <option value="pose">Position and orientation change</option>
+    </select>
+  </div>
+  <div class="demo-grid single-execution" id="gallery-bottle">
+    <figure>
+      <video class="human-video" aria-label="Bottle placement, human demonstration with virtual-gripper annotation" src="demo-bottle-human.mp4" poster="demo-bottle-human.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>Annotated human demonstration</figcaption>
+    </figure>
+    <div class="execution-set" data-condition="reference">
+      <figure>
+        <video class="robot-video" aria-label="Bottle placement, robot execution in a similar layout" src="demo-bottle-reference.mp4" poster="demo-bottle-reference.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>Robot execution</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="position" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Bottle placement, position change, General Context only, failure" src="demo-bottle-position-miss.mp4" poster="demo-bottle-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Bottle placement, position change, With Instance Context, success" src="demo-bottle-position-success.mp4" poster="demo-bottle-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="pose" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Bottle placement, position and orientation change, General Context only, failure" src="demo-bottle-pose-miss.mp4" poster="demo-bottle-pose-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Bottle placement, position and orientation change, With Instance Context, success" src="demo-bottle-pose-success.mp4" poster="demo-bottle-pose-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+<div class="task-panel" id="task-banana" role="tabpanel" aria-labelledby="tab-banana" hidden>
+  <div class="task-summary"><h3>Transfer the banana from the plate to the basket.</h3><span class="task-score">66% task success</span></div>
+  <div class="layout-picker">
+    <label for="layout-banana">Initial configuration</label>
+    <select id="layout-banana" aria-controls="gallery-banana" data-layout-select>
+      <option value="reference">Similar layout</option>
+      <option value="position">Position change</option>
+      <option value="orientation">Orientation change</option>
+    </select>
+  </div>
+  <div class="demo-grid single-execution" id="gallery-banana">
+    <figure>
+      <video class="human-video" aria-label="Banana transfer, human demonstration with virtual-gripper annotation" src="demo-banana-human.mp4" poster="demo-banana-human.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>Annotated human demonstration</figcaption>
+    </figure>
+    <div class="execution-set" data-condition="reference">
+      <figure>
+        <video class="robot-video" aria-label="Banana transfer, robot execution in a similar layout" src="demo-banana-reference.mp4" poster="demo-banana-reference.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>Robot execution</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="position" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Banana transfer, position change, General Context only, failure" src="demo-banana-position-miss.mp4" poster="demo-banana-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Banana transfer, position change, With Instance Context, success" src="demo-banana-position-success.mp4" poster="demo-banana-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="orientation" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Banana transfer, orientation change, General Context only, failure" src="demo-banana-orientation-miss.mp4" poster="demo-banana-orientation-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Banana transfer, orientation change, With Instance Context, success" src="demo-banana-orientation-success.mp4" poster="demo-banana-orientation-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+<div class="task-panel" id="task-cup" role="tabpanel" aria-labelledby="tab-cup" hidden>
+  <div class="task-summary"><h3>Stack the two red cups.</h3><span class="task-score">64% task success</span></div>
+  <div class="layout-picker">
+    <label for="layout-cup">Initial configuration</label>
+    <select id="layout-cup" aria-controls="gallery-cup" data-layout-select>
+      <option value="reference">Similar layout</option>
+      <option value="position">Position change</option>
+    </select>
+  </div>
+  <div class="demo-grid single-execution" id="gallery-cup">
+    <figure>
+      <video class="human-video" aria-label="Cup stacking, human demonstration with virtual-gripper annotation" src="demo-cup-human.mp4" poster="demo-cup-human.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>Annotated human demonstration</figcaption>
+    </figure>
+    <div class="execution-set" data-condition="reference">
+      <figure>
+        <video class="robot-video" aria-label="Cup stacking, robot execution in a similar layout" src="demo-cup-reference.mp4" poster="demo-cup-reference.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>Robot execution</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="position" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Cup stacking, position change, General Context only, failure" src="demo-cup-position-miss.mp4" poster="demo-cup-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Cup stacking, position change, With Instance Context, success" src="demo-cup-position-success.mp4" poster="demo-cup-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+<div class="task-panel" id="task-basket" role="tabpanel" aria-labelledby="tab-basket" hidden>
+  <div class="task-summary"><h3>Return the tipped basket to its upright position.</h3><span class="task-score">80% task success</span></div>
+  <div class="layout-picker">
+    <label for="layout-basket">Initial configuration</label>
+    <select id="layout-basket" aria-controls="gallery-basket" data-layout-select>
+      <option value="reference">Similar layout</option>
+      <option value="position">Position change</option>
+      <option value="orientation">Orientation change</option>
+    </select>
+  </div>
+  <div class="demo-grid single-execution" id="gallery-basket">
+    <figure>
+      <video class="human-video" aria-label="Basket righting, human demonstration with virtual-gripper annotation" src="demo-basket-human.mp4" poster="demo-basket-human.jpg" controls muted playsinline preload="none"></video>
+      <figcaption>Annotated human demonstration</figcaption>
+    </figure>
+    <div class="execution-set" data-condition="reference">
+      <figure>
+        <video class="robot-video" aria-label="Basket righting, robot execution in a similar layout" src="demo-basket-reference.mp4" poster="demo-basket-reference.jpg" controls muted playsinline preload="none"></video>
+        <figcaption>Robot execution</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="position" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Basket righting, position change, General Context only, failure" src="demo-basket-position-miss.mp4" poster="demo-basket-position-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Basket righting, position change, With Instance Context, success" src="demo-basket-position-success.mp4" poster="demo-basket-position-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+    <div class="execution-set" data-condition="orientation" hidden>
+      <figure>
+        <video class="robot-video" aria-label="Basket righting, orientation change, General Context only, failure" src="demo-basket-orientation-miss.mp4" poster="demo-basket-orientation-miss.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-failure" role="img" aria-label="Failure">×</span> General Context only</figcaption>
+      </figure>
+      <figure>
+        <video class="robot-video" aria-label="Basket righting, orientation change, With Instance Context, success" src="demo-basket-orientation-success.mp4" poster="demo-basket-orientation-success.jpg" controls muted playsinline preload="none"></video>
+        <figcaption><span class="outcome-mark outcome-mark-success" role="img" aria-label="Success">✓</span> With Instance Context</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
 </section>
 <section aria-labelledby="method-title" class="section-band method-section" id="method"><div class="section-shell">
 <div class="section-heading"><div><h2 id="method-title">Method overview</h2></div><p class="section-intro">General Context is cached once; Instance Context is refreshed at each action chunk.</p></div>
 <figure class="paper-figure"><button class="image-button" data-caption="Framework overview: virtual-gripper preparation, General and Instance context acquisition, and learned interfaces to video and action branches." data-zoom="method-overview.webp" type="button"><img alt="Framework overview showing virtual-gripper demonstration preprocessing, reusable General Context, WAM preplay, Instance Context extraction, and conditioning of video and action branches" height="1430" loading="lazy" src="method-overview.webp" width="2400"/></button><figcaption>Separate learned interfaces condition the WAM's video and action branches.</figcaption></figure>
-<div class="representation-grid"><div><h3>Virtual-gripper annotation</h3><p>Two virtual jaws represent opposing contacts; bidirectional tracking maintains the grasp reference through occlusion.</p><div class="marker-legend"><span><i class="marker marker-hollow"></i>No contact</span><span><i class="marker marker-contact"></i>Visible contact</span><span><i class="marker marker-occluded"></i>Occluded contact</span></div><p class="caption">Contact and visibility are estimated separately.</p></div><figure><video aria-label="Virtual-gripper representation on the prerecorded human demonstration" class="lazy-video" controls="" data-src="annotated-demo.mp4" loop="" muted="" playsinline="" poster="annotated-demo-poster.jpg" preload="none"></video><figcaption>Preprocessed once per demonstration.</figcaption></figure></div>
+<div class="representation-grid"><div><h3>Virtual-gripper annotation</h3><p>Two virtual jaws represent opposing contacts; bidirectional tracking maintains the grasp reference through occlusion.</p><div class="marker-legend"><span><i class="marker marker-hollow"></i>No contact</span><span><i class="marker marker-contact"></i>Visible contact</span><span><i class="marker marker-occluded"></i>Occluded contact</span></div><p class="caption">Contact and visibility are estimated separately.</p></div><figure><video aria-label="Virtual-gripper annotation on the human banana transfer demonstration" class="human-video" controls muted playsinline poster="demo-banana-human.jpg" preload="none" src="demo-banana-human.mp4"></video><figcaption>Preprocessed once per demonstration.</figcaption></figure></div>
 <details class="method-details"><summary>Follow one action-chunk boundary <span aria-hidden="true">+</span></summary><ol class="inference-list"><li><b>Preplay.</b> Predict the interaction from current observations and General Context.</li><li><b>Acquire.</b> Compare the preplay with the demonstration to acquire Instance Context.</li><li><b>Condition.</b> Use both contexts for video features and action generation.</li><li><b>Execute.</b> Observe and repeat after each action chunk.</li></ol><p>Backbones stay frozen; no deployment-time parameter updates.</p></details>
 <details class="method-details"><summary>See the observations behind the design <span aria-hidden="true">+</span></summary><figure class="paper-figure"><button class="image-button" data-caption="Three motivating observations: finger occlusion, configuration-dependent execution, and predicted interactions sensitive to missing cues." data-zoom="motivating-observations.webp" type="button"><img alt="Three observations showing occluded contact geometry, execution changes under novel object configurations, and WAM predictions responding to interaction cues" height="938" loading="lazy" src="motivating-observations.webp" width="2400"/></button></figure></details>
 </div></section>
