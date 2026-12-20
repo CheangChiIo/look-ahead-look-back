@@ -8,7 +8,7 @@ Project website for **Selective Context Acquisition from Human Videos for World-
 
 This is a static website. No build step or web framework is required.
 
-- Edit `index.html` for authors, text, captions, links, and section content.
+- Edit `index.html` for text, captions, links, and section content.
 - Edit `styles.css` for layout, colors, and responsive styling. Page text and chart labels use Arial/Helvetica; body text and controls use relative font sizes.
 - Edit `app.js` for video behavior, tabs, image enlargement, and data tables.
 - Section entrances play once, with short transitions for tabs, controls, and figure enlargement. Motion follows the system's reduced-motion preference; content stays visible without animation.
@@ -26,11 +26,3 @@ The opening bottle comparison plays three muted videos at their recorded speeds.
 The Demos gallery groups click-to-play recordings by task and initial configuration. Each task shares one annotated 4:3 human demonstration across its configurations. A similar layout has one square robot recording. Changed configurations pair a baseline with our full model (*Ours*). *Baseline* refers to Zero-WAM or SimpleICL, both of which use a human demonstration video. Each MP4 uses a JPEG poster with the same filename stem.
 
 Reported success rates and evaluation conditions are included alongside the figures and in `results.json`.
-
-## Authors
-
-Ziyao Zheng, Ziyu Gong, Qi Lu, Pengfei Ning, Haotian Xiong, Tianjun Shi, Jiawei Xu, Cheng-zhong Xu, and Li Li.
-
-Ziyao Zheng and Ziyu Gong contributed equally.
-
-University of Macau.
